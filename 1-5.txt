@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: MIT 
+pragma solidity ^0.8.0; 
+contract Message 
+{ 
+string message; 
+address owner=msg.sender; 
+function setMessage(string memory _m) public 
+{ 
+message=_m; 
+} 
+function getMessage() public view returns(string memory) 
+{ 
+return message; 
+} 
+function getOwner() public view returns(address) 
+{ 
+return owner; 
+} 
+}
+-----------------------------------------------------------------------------
+// SPDX-License-Identifier: MIT 
+pragma solidity ^0.8.0; 
+contract EtherTransfer 
+{ 
+address public sender; 
+address public receiver; 
+uint public amount; 
+function sendEther(address payable _receiver) public payable { 
+require(msg.value > 0, "You must send some Ether"); 
+sender = msg.sender; 
+receiver = _receiver; 
+amount = msg.value; 
+_receiver.transfer(msg.value); 
+} 
+function getDetails() public view returns (address, address, uint) { 
+return (sender, receiver, amount); 
+} 
+function getReceiverBalance() public view returns (uint) { 
+return address(receiver).balance; 
+} 
+function getSenderBalance() public view returns (uint) { 
+return address(sender).balance; 
+}  }
+-------------------------------------------------------------------------------------
+// SPDX-License-Identifier: MIT 
+pragma solidity ^0.8.0; 
+contract DigitReverse 
+{ 
+function getReverse(uint num)public pure returns (uint) 
+{ 
+uint rev=0; 
+uint rem=0; 
+while (num!=0) 
+{ 
+rem=num%10; 
+rev=rev*10+rem; 
+num/=10; 
+} 
+return rev; 
+} 
+} 
+----------------------------------------------------------------------------------
+// SPDX-License-Identifier: MIT 
+pragma solidity ^0.8.0; 
+contract Gapful { 
+function isGapful(uint256 num)private pure returns (bool) { 
+if (num < 100) { 
+return false; 
+} 
+uint256 lastDigit = num % 10; 
+uint256 firstDigit = num; 
+while (firstDigit >= 10) { 
+firstDigit /= 10; 
+} 
+uint256 divisor = firstDigit * 10 + lastDigit; 
+return num % divisor == 0; 
+} 
+function display(uint256 num) public pure returns (string memory) { 
+if (isGapful(num)) { 
+return "Gapful"; 
+} else { 
+return "Not Gapful"; 
+} 
+} 
+}
+-------------------------------------------------------------------------------------
+// SPDX-License-Identifier: MIT 
+pragma solidity ^0.8.0; 
+contract ConstructorDemo 
+{ 
+uint public x; 
+uint public y; 
+constructor(uint _x,uint _y) 
+{ 
+x = _x; 
+y = _y; 
+} 
+function get() public view returns(uint) 
+{ 
+return x+y; 
+} 
+}

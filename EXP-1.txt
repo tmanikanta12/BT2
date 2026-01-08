@@ -1,0 +1,10 @@
+touch plaintext.txt 
+open plaintext.txt 
+openssl enc -d -aes256 -in encrypted.enc -out decrypted.txt 
+Passphrase:12345678 
+openssl genpkey -algorithm RSA -out private_key.pem -aes256 
+Passphrase:1234 
+openssl rsa -in private_key.pem -pubout -out public_key.pem 
+Passphrase:1234 
+openssl dgst -sha256 -sign private_key.pem -out file.sig demo.txt 
+openssl dgst -sha256 -sign private_key.pem -out file.sig demo.txt

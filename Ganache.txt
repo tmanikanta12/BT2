@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: MIT 
+pragma solidity ^0.8.0; 
+contract Hello 
+{ 
+string message="Hello World"; 
+function get()public view returns (string memory) 
+{ 
+return message; 
+}  
+}
+
+---------------------------------------------------------------------
+
+// SPDX-License-Identifier: MIT 
+pragma solidity ^0.8.0; 
+contract EtherTransfer { 
+address public sender; 
+address public receiver; 
+uint public amount; 
+function sendEther(address payable _receiver) public payable { 
+require(msg.value > 0, "You must send some Ether"); 
+sender = msg.sender; 
+receiver = _receiver; 
+amount = msg.value; 
+_receiver.transfer(msg.value); 
+} 
+function getDetails() public view returns (address, address, uint) { 
+return (sender, receiver, amount); 
+} 
+function getReceiverBalance() public view returns (uint) { 
+return address(receiver).balance; 
+} 
+function getSenderBalance() public view returns (uint) { 
+return address(sender).balance; 
+}   }
+--------------------------------------------------------------------------
+const {Web3}=require("web3") 
+const prompt=require("prompt-sync")() 
+async function sendEther() { 
+try { 
+const web3=new Web3("http://127.0.0.1:7545") 
+console.log("Connected to Ganache...") 
+const accounts=await web3.eth.getAccounts() 
+const sender=accounts[0] 
+const receiver=accounts[1] 
+console.log("Ganache Accounts are:\n===========") 
+for (let i = 0; i < accounts.length; i++) 
+{ 
+console.log("Account-"+i+"="+accounts[i]) 
+} 
+let a1=parseInt(prompt("Enter an account index to fetch balance:")) 
+if(a1<0||a1>accounts.length) 
+console.log("Invalid Index") 
+else 
+{ 
+} 
+console.log("Account:"+a1+"="+accounts[a1]) 
+const sbal=await web3.eth.getBalance(accounts[a1]) 
+let ebal=web3.utils.fromWei(sbal,"ether") 
+console.log("=====\nBalance of Account-"+a1+"="+ebal+" Ethers") 
+} catch (error) 
+{ 
+console.log("Error in Connection="+error);  }    } sendEther()
+-------------------------------------------------------------------------------
+
+const {Web3}=require("web3") 
+const prompt=require("prompt-sync")() 
+async function sendEther() 
+{ 
+try { 
+const web3=new Web3("http://127.0.0.1:7545") 
+console.log("Connected to Ganache...") 
+const accounts=await web3.eth.getAccounts() 
+console.log("Ganache Accounts are:\n===========") 
+for (let i = 0; i < accounts.length; i++) 
+{ 
+console.log("Account-"+i+"="+accounts[i]) 
+} 
+let s=parseInt(prompt("Enter index of sender account:")) 
+let r=parseInt(prompt("Enter index of receiver account:")) 
+if(s<0||s>accounts.length && r<0||r>accounts.length) 
+console.log("Invalid Sender/Receiver Index entered!") 
+else 
+{ 
+let sbal,rbal,sebal,rebal; 
+console.log("Before Transfer..Account Status:\n=========") 
+console.log("Sender Account:"+s+"="+accounts[s]) 
+console.log("Receiver Account:"+r+"="+accounts[r]) 
+sbal=await web3.eth.getBalance(accounts[s]) 
+rbal=await web3.eth.getBalance(accounts[r]) 
+sebal=web3.utils.fromWei(sbal,"ether") 
+rebal=web3.utils.fromWei(rbal,"ether") 
+console.log("=====\nBalance of Account-"+s+"="+sebal+" Ethers") 
+console.log("Balance of Account-"+r+"="+rebal+" Ethers") 
+let amt=parseInt(prompt("Enter amount to transfer:")) 
+const txn=await 
+web3.eth.sendTransaction({from:accounts[s],to:accounts[r],value:web3.utils.toWe 
+i(amt,"ether")}) 
+console.log("Transaction success...Txn Hash="+txn.transactionHash) 
+console.log("=======\nAfter Transfer..Account Status:\n=========") 
+console.log("Sender Account:"+s+"="+accounts[s]) 
+console.log("Receiver Account:"+r+"="+accounts[r]) 
+sbal=await web3.eth.getBalance(accounts[s]) 
+rbal=await web3.eth.getBalance(accounts[r]) 
+sebal=web3.utils.fromWei(sbal,"ether") 
+rebal=web3.utils.fromWei(rbal,"ether") 
+console.log("=====\nBalance of Account-"+s+"="+sebal+" Ethers") 
+console.log("Balance of Account-"+r+"="+rebal+" Ethers") 
+} } catch (error) { console.log("Error in Connection="+error) } } sendEther()
